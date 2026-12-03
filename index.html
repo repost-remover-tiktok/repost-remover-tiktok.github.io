@@ -7,7 +7,6 @@
 <meta name="description" content="TikTok has no 'remove all reposts' button. Learn how to remove reposts one by one, and compare repost remover tools for TikTok: the UnReposter mobile app and Chrome extensions.">
 <link rel="canonical" href="https://repost-remover-tiktok.github.io/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0b0c10">
 <!-- Google Search Console: paste your verification token below, then uncomment. -->
 <!-- <meta name="google-site-verification" content="PASTE_TOKEN_HERE"> -->
 
@@ -15,10 +14,9 @@
 <meta property="og:title" content="Repost Remover TikTok: How to Remove All TikTok Reposts">
 <meta property="og:description" content="Remove TikTok reposts by hand, or clear them in bulk with a mobile app or a Chrome extension. Steps, tools and safety tips.">
 <meta property="og:url" content="https://repost-remover-tiktok.github.io/">
-<meta property="og:image" content="https://repost-remover-tiktok.github.io/assets/screens/01-home.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://repost-remover-tiktok.github.io/assets/unreposter-icon.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/screens/01-home.jpg">
 
 <script type="application/ld+json">
 {
@@ -28,7 +26,6 @@
       "@type": "Article",
       "headline": "Repost Remover TikTok: How to Remove All TikTok Reposts",
       "description": "How to remove TikTok reposts one by one, and which repost remover tools can clear them in bulk.",
-      "image": "https://repost-remover-tiktok.github.io/assets/screens/01-home.jpg",
       "datePublished": "2026-12-03",
       "dateModified": "2026-12-03",
       "author": {"@type": "Organization", "name": "UnReposter team (Stockimg AI)", "url": "https://unreposter.com/"},
@@ -55,204 +52,93 @@
 
 <style>
   :root {
-    --ink: #0b0c10;
-    --ink-2: #15171e;
-    --text: #22252e;
-    --muted: #5d6272;
-    --line: #e6e8ef;
-    --soft: #f5f6fa;
+    --ink: #0e0f13;
+    --text: #23252d;
+    --muted: #5c6070;
+    --line: #e5e7ee;
+    --bg-soft: #f6f7fa;
     --cyan: #25f4ee;
     --pink: #fe2c55;
-    --pink-dark: #d81f45;
-    --radius: 18px;
-    --shadow: 0 10px 30px -12px rgba(16, 18, 30, .18);
+    --accent: #e0244a;
+    --radius: 14px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; color: var(--text); background: #fff;
     font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
   }
-  img { max-width: 100%; display: block; }
-  a { color: var(--pink-dark); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .narrow { max-width: 760px; }
-  .center { text-align: center; margin-left: auto; margin-right: auto; }
-  svg.i { width: 22px; height: 22px; flex: none; }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
 
-  /* ---------- Top bar ---------- */
-  .topbar { position: absolute; inset: 0 0 auto; z-index: 3; }
-  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
-  .topbar nav { display: flex; gap: 22px; }
-  .topbar nav a { color: #aeb3c2; text-decoration: none; font-size: 15px; }
-  .topbar nav a:hover { color: #fff; }
+  /* Hero */
+  .hero { background: var(--ink); color: #fff; padding: 56px 0 48px; }
+  .hero .eyebrow { display: inline-block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 12px; font-weight: 600; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--cyan); text-shadow: 2px 2px 0 var(--pink); }
+  .hero p { color: #c9ccd6; font-size: 19px; margin: 0 0 24px; max-width: 640px; }
+  .answer { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius);
+    padding: 16px 20px; color: #e6e8ee; font-size: 16px; }
+  .answer strong { color: #fff; }
 
-  /* ---------- Hero ---------- */
-  .hero { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: 120px 0 80px; }
-  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; pointer-events: none; }
-  .hero::before { width: 520px; height: 520px; background: var(--cyan); left: -180px; top: -120px; opacity: .22; }
-  .hero::after { width: 560px; height: 560px; background: var(--pink); right: -160px; bottom: -220px; opacity: .3; }
-  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #d9dce5; font-size: 14px; }
-  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-  .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.06; letter-spacing: -.03em; margin: 20px 0 18px; }
-  .glitch { color: var(--cyan); text-shadow: 3px 3px 0 var(--pink); }
-  .hero .sub { color: #b9bdca; font-size: 19px; max-width: 560px; margin: 0 0 28px; }
-  .store { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-  .store a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 12px;
-    background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .15s; }
-  .store a:hover { transform: translateY(-2px); }
-  .store a.dark { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18); }
-  .store small { display: block; font-size: 11px; font-weight: 500; opacity: .7; line-height: 1.1; }
-  .store span { line-height: 1.2; }
-  .facts { display: flex; flex-wrap: wrap; gap: 26px; color: #9ea3b3; font-size: 14px; }
-  .facts b { display: block; color: #fff; font-size: 22px; letter-spacing: -.01em; }
+  nav.toc { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
+  nav.toc .wrap { display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; padding-top: 12px; padding-bottom: 12px; }
+  nav.toc a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.toc a:hover { color: var(--ink); }
 
-  .phones { position: relative; height: 560px; }
-  .phones img { position: absolute; width: 270px; border-radius: 30px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
-  .phones .p1 { right: 170px; top: 0; z-index: 2; transform: rotate(-4deg); }
-  .phones .p2 { right: 10px; top: 70px; transform: rotate(6deg); }
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 28px; line-height: 1.25; color: var(--ink); margin: 0 0 14px; letter-spacing: -.01em; }
+  h3 { font-size: 20px; color: var(--ink); margin: 26px 0 8px; }
+  .lead { color: var(--muted); margin-top: 0; }
 
-  /* ---------- Sections ---------- */
-  section { padding: 88px 0; }
-  section.alt { background: var(--soft); }
-  .kicker { display: inline-block; color: var(--pink-dark); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
-  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); margin: 0 0 14px; }
-  .lead { color: var(--muted); font-size: 19px; margin: 0 0 40px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 18px 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 4px 0 14px 48px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px; }
 
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-  .step .art { height: 130px; border-radius: 14px; background: linear-gradient(160deg, #191b24, #0b0c10); display: grid; place-items: center; margin-bottom: 18px; position: relative; overflow: hidden; }
-  .step .art svg { width: 64px; height: 64px; }
-  .step .n { position: absolute; top: 10px; left: 12px; font-size: 12px; font-weight: 700; color: #8e93a3; letter-spacing: .08em; }
-  .step h3 { margin: 0 0 6px; font-size: 18px; color: var(--ink); }
-  .step p { margin: 0; font-size: 15px; color: var(--muted); }
-  .tip { margin-top: 28px; display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--cyan); border-radius: 12px; padding: 16px 18px; font-size: 16px; }
+  .note { background: var(--bg-soft); border-left: 4px solid var(--cyan); padding: 12px 16px; border-radius: 8px; font-size: 16px; }
 
-  /* Versus */
-  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .vs { border-radius: var(--radius); padding: 30px; }
-  .vs.hand { background: var(--soft); border: 1px solid var(--line); }
-  .vs.tool { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
-  .vs.tool::after { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -80px; background: var(--pink); filter: blur(80px); opacity: .35; }
-  .vs h3 { margin: 0 0 6px; font-size: 20px; }
-  .vs .big { font-size: 46px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 10px 0 4px; }
-  .vs.tool .big { color: var(--cyan); }
-  .vs p { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
-  .vs.tool p { color: #b9bdca; }
-  .taps { display: flex; flex-wrap: wrap; gap: 6px; }
-  .taps span { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--text); }
-  .taps span.rep { background: transparent; border-style: dashed; color: var(--muted); }
-  .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
-  .flow span { font-size: 14px; padding: 7px 12px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
-  .flow em { font-style: normal; color: var(--cyan); }
-
-  /* App */
-  .app-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 44px; }
-  .app-id { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
-  .app-id img { width: 72px; height: 72px; border-radius: 18px; box-shadow: var(--shadow); }
-  .app-id h3 { margin: 0; font-size: 24px; color: var(--ink); letter-spacing: -.01em; }
-  .app-id .by { color: var(--muted); font-size: 14px; }
-  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ffe8ee; color: var(--pink-dark); margin-left: 8px; vertical-align: middle; letter-spacing: .02em; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .feat { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 15px; }
-  .feat .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--ink); color: var(--cyan); flex: none; }
-  .feat b { display: block; color: var(--ink); font-size: 15px; }
-  .feat span { color: var(--muted); }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .15s, background .15s; }
-  .btn:hover { background: #262934; transform: translateY(-1px); }
-  .btn.pink { background: var(--pink); }
-  .btn.pink:hover { background: var(--pink-dark); }
+  /* App card */
+  .app { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start;
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin: 18px 0; }
+  .app img { width: 96px; height: 96px; border-radius: 22px; }
+  .app h3 { margin: 0 0 4px; }
+  .app .by { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .app ul { margin: 8px 0 14px; padding-left: 20px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+    background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn:hover { background: #2a2d38; }
   .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
   .btn.ghost:hover { border-color: var(--ink); }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-
-  .gallery { display: flex; gap: 18px; overflow-x: auto; padding: 6px 2px 18px; scroll-snap-type: x mandatory; }
-  .gallery figure { margin: 0; flex: 0 0 220px; scroll-snap-align: start; }
-  .gallery img { width: 220px; border-radius: 22px; box-shadow: var(--shadow); }
-  .gallery figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; text-align: center; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: #fff0f3; color: var(--accent); margin-left: 6px; vertical-align: middle; }
 
   /* Extensions */
-  .ext-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-  .ext { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-  .ext.ours { border: 2px solid var(--ink); }
-  .ext-top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
-  .ext-top img { width: 48px; height: 48px; border-radius: 12px; background: var(--soft); }
-  .ext h3 { margin: 0; font-size: 17px; line-height: 1.3; color: var(--ink); }
-  .ext .meta { font-size: 13px; color: var(--muted); }
-  .ext p { margin: 0 0 14px; font-size: 15px; flex: 1; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .tags span { font-size: 12px; padding: 4px 9px; border-radius: 999px; background: var(--soft); color: var(--text); border: 1px solid var(--line); }
-  .ext .btn { align-self: flex-start; padding: 9px 14px; font-size: 14px; }
-  .source-note { font-size: 14px; color: var(--muted); margin-top: 22px; }
+  .ext { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 14px 0; }
+  .ext h3 { margin: 0 0 6px; font-size: 18px; }
+  .ext p { margin: 0 0 10px; font-size: 16px; }
+  .ext .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
 
-  /* Compare */
-  .compare { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); font-size: 16px; }
-  .compare th, .compare td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .compare tr:last-child td { border-bottom: 0; }
-  .compare thead th { background: var(--ink); color: #fff; font-size: 15px; }
-  .compare td:first-child { font-weight: 600; color: var(--ink); width: 26%; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 14px 0; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
 
-  /* Safety */
-  .safety { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  .safe { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .safe .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; background: #e9fffe; color: #0a9d98; }
-  .safe h3 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
-  .safe p { margin: 0; font-size: 15px; color: var(--muted); }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: 18px; }
+  details p { margin: 10px 0 0; }
 
-  /* FAQ */
-  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin-bottom: 12px; }
-  summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--muted); transition: transform .2s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { margin: 12px 0 0; color: var(--muted); }
+  footer { margin-top: 56px; padding: 32px 0 48px; background: var(--bg-soft); font-size: 14px; color: var(--muted); }
+  footer p { margin: 6px 0; }
 
-  /* CTA */
-  .cta { background: var(--ink); color: #fff; border-radius: 28px; padding: 56px 40px; text-align: center; position: relative; overflow: hidden; }
-  .cta::before { content: ""; position: absolute; width: 400px; height: 400px; left: -120px; bottom: -200px; background: var(--cyan); filter: blur(100px); opacity: .25; }
-  .cta::after { content: ""; position: absolute; width: 400px; height: 400px; right: -120px; top: -200px; background: var(--pink); filter: blur(100px); opacity: .3; }
-  .cta > * { position: relative; z-index: 1; }
-  .cta h2 { color: #fff; }
-  .cta p { color: #b9bdca; margin: 0 auto 28px; max-width: 520px; }
-  .cta .store { justify-content: center; margin: 0; }
-
-  footer { padding: 48px 0 56px; font-size: 14px; color: var(--muted); }
-  footer p { margin: 6px 0; max-width: 760px; }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 960px) {
-    .hero-grid, .app-head { grid-template-columns: 1fr; }
-    .phones { height: 420px; max-width: 420px; margin: 0 auto; width: 100%; }
-    .phones img { width: 210px; }
-    .phones .p1 { right: auto; left: 0; }
-    .phones .p2 { right: 0; top: 50px; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .versus { grid-template-columns: 1fr; }
-    .topbar nav { display: none; }
-  }
   @media (max-width: 560px) {
-    section { padding: 64px 0; }
-    .steps, .features { grid-template-columns: 1fr; }
-    .step { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; row-gap: 2px; padding: 16px; }
-    .step h3 { align-self: end; margin: 0; }
-    .step p { align-self: start; }
-    .step .art { height: 76px; margin: 0; grid-row: span 2; }
-    .step .art svg { width: 38px; height: 38px; }
-    .step .n { display: none; }
-    .phones { height: 360px; }
-    .phones img { width: 180px; }
-    .cta { padding: 44px 22px; border-radius: 22px; }
-    .compare th, .compare td { padding: 12px; font-size: 15px; }
+    .app { grid-template-columns: 1fr; }
+    .app img { width: 72px; height: 72px; border-radius: 16px; }
   }
 </style>
 
-<!-- Analytics: GA4 Measurement ID. Leave empty to disable. -->
+<!-- Analytics: set your GA4 Measurement ID here (e.g. "G-ABC123XYZ"). Leave empty to disable. -->
 <script>
   window.GA_ID = "G-83LB9RVW1J";
 </script>
@@ -260,297 +146,162 @@
 </head>
 <body>
 
-<!-- Reusable icons -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4-9.2-9.4zm10.4 10.6 2.6 2.7-11 6.3 8.4-9zm0-2.4-8.4-9 11 6.3-2.6 2.7zm3.8-2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-2.9-2.7 2.9-2.6z"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
-    <symbol id="i-chrome" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M9 13.8 4.8 6.5M15 13.8l-4.3 7.4"/></g></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></g></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></g></symbol>
-    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></g></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></g></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/></g></symbol>
-    <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></g></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></g></symbol>
-  </defs>
-</svg>
-
-<div class="topbar">
+<header class="hero">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="30" height="30">Repost Remover TikTok</a>
-    <nav aria-label="On this page">
-      <a href="#manual">By hand</a>
-      <a href="#mobile-app">Mobile app</a>
-      <a href="#chrome-extensions">Extensions</a>
-      <a href="#safety">Safety</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-  </div>
-</div>
-
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="pill"><span class="dot"></span>Updated December 2026</span>
-      <h1>Repost remover for TikTok: <span class="glitch">clear every repost</span></h1>
-      <p class="sub">TikTok has no "remove all reposts" button. You can remove reposts one by one from the Share menu, or let a repost remover clear hundreds of them for you.</p>
-      <div class="store">
-        <a data-track="app_store" href="https://apps.apple.com/us/app/unreposter-remove-reposts-all/id6770900473" rel="noopener">
-          <svg class="i"><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a>
-        <a data-track="google_play" href="https://play.google.com/store/apps/details?id=com.stockimg.unreposter&amp;referrer=utm_source%3Drepost-remover-tiktok%26utm_medium%3Dreferral" rel="noopener">
-          <svg class="i"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a>
-        <a class="dark" href="#manual"><span>Remove by hand instead</span></a>
-      </div>
-      <div class="facts">
-        <div><b>0</b>"Remove all" buttons in TikTok</div>
-        <div><b>~8 sec</b>per repost by hand</div>
-        <div><b>500</b>reposts ≈ 1+ hour of tapping</div>
-      </div>
-    </div>
-    <div class="phones" aria-hidden="true">
-      <img class="p2" src="assets/screens/05-bulk-cleanup.jpg" alt="" width="460" height="999">
-      <img class="p1" src="assets/screens/01-home.jpg" alt="" width="460" height="999">
+    <span class="eyebrow">TikTok repost remover guide</span>
+    <h1>Repost Remover for TikTok: <span>remove all your reposts</span></h1>
+    <p>Reposted hundreds of videos and want a clean profile? TikTok makes you remove them one at a time. Here is how to do it by hand, and which tools can clear them in bulk.</p>
+    <div class="answer">
+      <strong>Short answer:</strong> TikTok has no "remove all reposts" button. You can remove a single repost from the video's <strong>Share</strong> menu. To remove many at once, use a repost remover: the <a href="#mobile-app" style="color:var(--cyan)">UnReposter app</a> on iPhone and Android, or a <a href="#chrome-extensions" style="color:var(--cyan)">Chrome extension</a> on desktop.
     </div>
   </div>
 </header>
 
-<main>
+<nav class="toc" aria-label="On this page">
+  <div class="wrap">
+    <a href="#manual">Remove one repost</a>
+    <a href="#why-no-bulk">Why no bulk option</a>
+    <a href="#mobile-app">Mobile app</a>
+    <a href="#chrome-extensions">Chrome extensions</a>
+    <a href="#which-one">App or extension?</a>
+    <a href="#safety">Safety tips</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<main class="wrap">
 
   <section id="manual">
-    <div class="wrap">
-      <div class="narrow">
-        <span class="kicker">The built-in way</span>
-        <h2>How to remove a repost on TikTok, one by one</h2>
-        <p class="lead">This works in the TikTok app on iPhone and Android. It's fine for a handful of reposts.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="art"><span class="n">STEP 1</span>
-            <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="24" r="10" stroke="#25f4ee" stroke-width="4"/><path d="M14 52c3-10 10-14 18-14s15 4 18 14" stroke="#fe2c55" stroke-width="4" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Open your profile</h3>
-          <p>Open TikTok and tap <strong>Profile</strong> in the bottom right.</p>
-        </div>
-        <div class="step">
-          <div class="art"><span class="n">STEP 2</span>
-            <svg viewBox="0 0 64 64" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 26v-8h34" stroke="#25f4ee"/><path d="M42 12l6 6-6 6" stroke="#25f4ee"/><path d="M50 38v8H16" stroke="#fe2c55"/><path d="M22 52l-6-6 6-6" stroke="#fe2c55"/></svg>
-          </div>
-          <h3>Tap the Reposts tab</h3>
-          <p>It's the icon with two arrows under your bio.</p>
-        </div>
-        <div class="step">
-          <div class="art"><span class="n">STEP 3</span>
-            <svg viewBox="0 0 64 64" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 14l16 15-16 15v-9c-12 0-19 3-24 11 1-13 8-22 24-24z" stroke="#25f4ee"/></svg>
-          </div>
-          <h3>Open the video, tap Share</h3>
-          <p>Open the repost and tap the <strong>Share</strong> arrow.</p>
-        </div>
-        <div class="step">
-          <div class="art"><span class="n">STEP 4</span>
-            <svg viewBox="0 0 64 64" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20h28M27 20v-5h10v5M21 20l2 30h18l2-30" stroke="#fe2c55"/><path d="M29 28v14M35 28v14" stroke="#25f4ee"/></svg>
-          </div>
-          <h3>Tap Remove repost</h3>
-          <p>Then go back and repeat for every other repost.</p>
-        </div>
-      </div>
-      <div class="tip"><svg class="i"><use href="#i-info"/></svg>
-        <div>You can also press and hold a video in your feed and tap <strong>Remove repost</strong>. Can't find the Reposts tab? Update TikTok first, because menus differ between versions and regions. The tab is also missing if you have no reposts or you're signed into another account.</div>
-      </div>
-    </div>
+    <h2>How to remove a repost on TikTok (one by one)</h2>
+    <p class="lead">This is TikTok's built-in method. It works well for a handful of reposts.</p>
+    <ol class="steps">
+      <li>Open TikTok and tap <strong>Profile</strong> in the bottom right.</li>
+      <li>Tap the <strong>Reposts</strong> tab, the icon with two arrows under your bio.</li>
+      <li>Open the video you want to remove.</li>
+      <li>Tap <strong>Share</strong> (the arrow icon), then tap <strong>Remove repost</strong>.</li>
+      <li>Go back and repeat for every other repost.</li>
+    </ol>
+    <p>You can also remove a repost while watching it in your feed: press and hold the video, then tap <strong>Remove repost</strong>.</p>
+    <p class="note">Can't find the Reposts tab? Update the TikTok app first, because menus differ between versions and regions. The tab is also missing if you have no reposts or you are signed into another account.</p>
   </section>
 
-  <section id="why-no-bulk" class="alt">
-    <div class="wrap">
-      <div class="narrow center">
-        <span class="kicker">Why use a tool</span>
-        <h2>Why you need a repost remover for TikTok</h2>
-        <p class="lead">There is no "Select all" or "Clear repost history" option in the TikTok app or on tiktok.com. Every repost takes the same taps.</p>
-      </div>
-      <div class="versus">
-        <div class="vs hand">
-          <h3>By hand</h3>
-          <div class="big">~1 hour+</div>
-          <p>for 500 reposts, at about 8 seconds each</p>
-          <div class="taps"><span>Open repost</span><span>Share</span><span>Remove repost</span><span>Back</span><span class="rep">× every repost</span></div>
-        </div>
-        <div class="vs tool">
-          <h3>With a repost remover</h3>
-          <div class="big">A few taps</div>
-          <p>to start. The tool loads your full repost history and removes them at a pace TikTok accepts.</p>
-          <div class="flow"><span>Load reposts</span><em>→</em><span>Select all</span><em>→</em><span>Remove</span></div>
-        </div>
-      </div>
-    </div>
+  <section id="why-no-bulk">
+    <h2>Why you need a repost remover for TikTok</h2>
+    <p>There is no "Select all" or "Clear repost history" option in the TikTok app or on tiktok.com. Every repost takes several taps: open it, tap Share, tap Remove repost, go back.</p>
+    <p>At about 8 seconds per repost, clearing 500 reposts takes over an hour of tapping. A repost remover does those same steps for you. It loads your full repost history, lets you pick what to delete, and removes them in the background at a pace TikTok accepts.</p>
   </section>
 
   <section id="mobile-app">
-    <div class="wrap">
-      <div class="app-head">
-        <div>
-          <span class="kicker">iPhone &amp; Android</span>
-          <h2>Repost remover app for TikTok</h2>
-          <div class="app-id">
-            <img src="assets/ext/unreposter.png" alt="UnReposter app icon" width="72" height="72" loading="lazy">
-            <div>
-              <h3>UnReposter <span class="badge">OUR APP</span></h3>
-              <div class="by">Repost Remover · Free with optional Premium</div>
-            </div>
-          </div>
-          <p>UnReposter lists every video you have reposted on TikTok and removes them in bulk, right on your phone.</p>
-          <div class="btns">
-            <a class="btn" data-track="app_store" href="https://apps.apple.com/us/app/unreposter-remove-reposts-all/id6770900473" rel="noopener"><svg class="i"><use href="#i-apple"/></svg>App Store</a>
-            <a class="btn" data-track="google_play" href="https://play.google.com/store/apps/details?id=com.stockimg.unreposter&amp;referrer=utm_source%3Drepost-remover-tiktok%26utm_medium%3Dreferral" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Google Play</a>
-            <a class="btn ghost" data-track="unreposter_site" href="https://unreposter.com/" rel="noopener"><svg class="i"><use href="#i-globe"/></svg>unreposter.com</a>
-          </div>
-        </div>
-        <div class="features">
-          <div class="feat"><div class="ic"><svg class="i"><use href="#i-list"/></svg></div><div><b>Full history</b><span>Loads every repost, not just the latest</span></div></div>
-          <div class="feat"><div class="ic"><svg class="i"><use href="#i-search"/></svg></div><div><b>Search &amp; filters</b><span>By caption, creator or date</span></div></div>
-          <div class="feat"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><div><b>Select all</b><span>Remove many reposts in one run</span></div></div>
-          <div class="feat"><div class="ic"><svg class="i"><use href="#i-save"/></svg></div><div><b>Backups</b><span>Save a list before you delete</span></div></div>
-          <div class="feat"><div class="ic"><svg class="i"><use href="#i-gauge"/></svg></div><div><b>Paced removal</b><span>Stops if TikTok starts refusing</span></div></div>
-          <div class="feat"><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><div><b>No password</b><span>Uses your TikTok session on your phone</span></div></div>
+    <h2>Repost remover app for iPhone and Android</h2>
+    <div class="app">
+      <img src="assets/unreposter-icon.png" alt="UnReposter app icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>UnReposter: Repost Remover <span class="badge">Our app</span></h3>
+        <div class="by">iPhone and Android · Free with optional Premium</div>
+        <p>UnReposter lists every video you have reposted on TikTok and removes them in bulk.</p>
+        <ul>
+          <li>Loads your full repost history, not just the latest videos</li>
+          <li>Search by caption or creator, filter by date (for example, older than 90 days)</li>
+          <li>Select many reposts, or all of them, and remove them in one run</li>
+          <li>Removes reposts one after another at a safe pace and stops if TikTok starts refusing</li>
+          <li>Works in the TikTok session on your own phone. It never asks for your password.</li>
+          <li>Free: up to 100 removals per day. Premium: up to 1,000 per day with no cooldown.</li>
+        </ul>
+        <div class="btns">
+          <a class="btn" data-track="app_store" href="https://apps.apple.com/us/app/unreposter-remove-reposts-all/id6770900473" rel="noopener">Download on the App Store</a>
+          <a class="btn" data-track="google_play" href="https://play.google.com/store/apps/details?id=com.stockimg.unreposter&amp;referrer=utm_source%3Drepost-remover-tiktok%26utm_medium%3Dreferral%26utm_campaign%3Dguide" rel="noopener">Get it on Google Play</a>
+          <a class="btn ghost" data-track="unreposter_site" href="https://unreposter.com/?utm_source=repost-remover-tiktok&amp;utm_medium=referral&amp;utm_campaign=guide" rel="noopener">unreposter.com</a>
         </div>
       </div>
-
-      <div class="gallery" aria-label="UnReposter screenshots">
-        <figure><img src="assets/screens/01-home.jpg" alt="UnReposter showing a list of TikTok reposts with a Delete All button" width="460" height="999" loading="lazy"><figcaption>All your reposts in one list</figcaption></figure>
-        <figure><img src="assets/screens/05-bulk-cleanup.jpg" alt="UnReposter bulk cleanup progress screen" width="460" height="999" loading="lazy"><figcaption>Bulk cleanup with live progress</figcaption></figure>
-        <figure><img src="assets/screens/04-date-filters.jpg" alt="UnReposter date filters for reposts" width="460" height="999" loading="lazy"><figcaption>Filter reposts by date</figcaption></figure>
-        <figure><img src="assets/screens/02-back-up-and-delete.jpg" alt="UnReposter back up and delete screen" width="460" height="999" loading="lazy"><figcaption>Back up, then delete</figcaption></figure>
-        <figure><img src="assets/screens/03-backups.jpg" alt="UnReposter saved backups screen" width="460" height="999" loading="lazy"><figcaption>Saved backups</figcaption></figure>
-      </div>
-      <p class="source-note">Free: up to 100 removals per day. Premium: up to 1,000 per day with no cooldown. Keep the app open while it removes reposts; closing it stops the cleanup.</p>
     </div>
   </section>
 
-  <section id="chrome-extensions" class="alt">
-    <div class="wrap">
-      <div class="narrow">
-        <span class="kicker">On a computer</span>
-        <h2>TikTok repost remover Chrome extensions</h2>
-        <p class="lead">These extensions remove reposts on tiktok.com while you're signed in to TikTok in your browser.</p>
-      </div>
-      <div class="ext-grid">
-        <div class="ext ours">
-          <div class="ext-top"><img src="assets/ext/unreposter.png" alt="" width="48" height="48" loading="lazy">
-            <div><h3>UnReposter – Repost Remover <span class="badge">OURS</span></h3><div class="meta">By the UnReposter team</div></div></div>
-          <div class="tags"><span>TikTok</span><span>Instagram</span><span>Backups</span><span>Free tier</span></div>
-          <p>The desktop version of UnReposter. Loads your full repost list, lets you bulk select and delete, and saves a backup first. Free: up to 100 deletions per day.</p>
-          <a class="btn" data-track="ext_unreposter" href="https://chromewebstore.google.com/detail/unreposter-repost-remover/nhmpbbpmbfnllcfafikcdiheoeafooba" rel="noopener"><svg class="i"><use href="#i-chrome"/></svg>Chrome Web Store</a>
-        </div>
-        <div class="ext">
-          <div class="ext-top"><img src="assets/ext/wipetok.png" alt="" width="48" height="48" loading="lazy">
-            <div><h3>WipeTok – Repost Remover</h3><div class="meta">Developer says: free, no in-app purchases</div></div></div>
-          <div class="tags"><span>Side panel</span><span>Paced batches</span><span>CSV export</span></div>
-          <p>Scans your reposts first, then removes them in paced batches with pause and stop controls.</p>
-          <a class="btn ghost" data-track="ext_wipetok" href="https://chromewebstore.google.com/detail/wipetok-%E2%80%94-repost-remover/bilpjdnkjfanakkmhjchabiaajghfbja" rel="nofollow noopener"><svg class="i"><use href="#i-chrome"/></svg>Chrome Web Store</a>
-        </div>
-        <div class="ext">
-          <div class="ext-top"><img src="assets/ext/deletetik.png" alt="" width="48" height="48" loading="lazy">
-            <div><h3>DeleteTik – TikTok Repost Remover &amp; Bulk Delete</h3><div class="meta">Reposts, likes, favorites and videos</div></div></div>
-          <div class="tags"><span>Keyword filter</span><span>Date filter</span><span>CSV / JSON</span></div>
-          <p>Bulk deletes more than reposts. The listing says it runs locally in your browser and needs no password.</p>
-          <a class="btn ghost" data-track="ext_deletetik" href="https://chromewebstore.google.com/detail/deletetik-tiktok-repost-r/klnoeldpejhjnbgbjnnegmilcnhhcnjf" rel="nofollow noopener"><svg class="i"><use href="#i-chrome"/></svg>Chrome Web Store</a>
-        </div>
-        <div class="ext">
-          <div class="ext-top"><img src="assets/ext/tiktok-repost-remover.png" alt="" width="48" height="48" loading="lazy">
-            <div><h3>Tiktok Repost Remover</h3><div class="meta">Offers in-app purchases</div></div></div>
-          <div class="tags"><span>Keyword filter</span><span>CSV / XLSX / JSON logs</span></div>
-          <p>Removes reposted videos and can filter them by keyword, so you only delete the reposts that match.</p>
-          <a class="btn ghost" data-track="ext_tiktok_repost_remover" href="https://chromewebstore.google.com/detail/tiktok-repost-remover/oaefdahiafgainlekpjlimdgmbmlhidf" rel="nofollow noopener"><svg class="i"><use href="#i-chrome"/></svg>Chrome Web Store</a>
-        </div>
-        <div class="ext">
-          <div class="ext-top"><img src="assets/ext/toksweep.png" alt="" width="48" height="48" loading="lazy">
-            <div><h3>TokSweep – TikTok Repost Remover &amp; Bulk Cleaner</h3><div class="meta">Side panel with daily limit</div></div></div>
-          <div class="tags"><span>Uncheck to keep</span><span>Random delays</span><span>Pause / resume</span></div>
-          <p>Scans your full repost list and lets you uncheck the ones you want to keep, then removes the rest with random pauses.</p>
-          <a class="btn ghost" data-track="ext_toksweep" href="https://chromewebstore.google.com/detail/dapmhdhgdkcganolfbfondonbbaakgdo" rel="nofollow noopener"><svg class="i"><use href="#i-chrome"/></svg>Chrome Web Store</a>
-        </div>
-      </div>
-      <p class="source-note">Details come from each extension's Chrome Web Store listing or developer site as of December 2026. Features and prices change, so check the listing before installing.</p>
+  <section id="chrome-extensions">
+    <h2>TikTok repost remover Chrome extensions</h2>
+    <p class="lead">On a computer, these extensions remove reposts on tiktok.com while you are signed in. Details below come from each extension's Chrome Web Store listing or developer site as of December 2026. Check the listing before installing, because features and prices change.</p>
+
+    <div class="ext">
+      <h3>UnReposter – Repost Remover for TikTok &amp; Instagram <span class="badge">Our extension</span></h3>
+      <div class="meta">By the UnReposter team · Free tier, optional Premium</div>
+      <p>The desktop version of UnReposter. Loads your full repost list on TikTok and Instagram, lets you bulk select and delete, and saves a backup before deleting. Free: up to 100 deletions per day.</p>
+      <a class="btn ghost" data-track="ext_unreposter" href="https://chromewebstore.google.com/detail/unreposter-repost-remover/nhmpbbpmbfnllcfafikcdiheoeafooba" rel="noopener">View in Chrome Web Store</a>
+    </div>
+
+    <div class="ext">
+      <h3>WipeTok – Repost Remover</h3>
+      <div class="meta">Developer says: free, no in-app purchases</div>
+      <p>Runs from a side panel on tiktok.com. Scans your reposts first, then removes them in paced batches with pause and stop controls, and can export a CSV.</p>
+      <a class="btn ghost" data-track="ext_wipetok" href="https://chromewebstore.google.com/detail/wipetok-%E2%80%94-repost-remover/bilpjdnkjfanakkmhjchabiaajghfbja" rel="nofollow noopener">View in Chrome Web Store</a>
+    </div>
+
+    <div class="ext">
+      <h3>DeleteTik – TikTok Repost Remover &amp; Bulk Delete</h3>
+      <div class="meta">Covers reposts, likes, favorites and your own videos</div>
+      <p>Bulk deletes more than reposts, with keyword and date filters and CSV/JSON export. The listing says it runs locally in your browser and needs no password.</p>
+      <a class="btn ghost" data-track="ext_deletetik" href="https://chromewebstore.google.com/detail/deletetik-tiktok-repost-r/klnoeldpejhjnbgbjnnegmilcnhhcnjf" rel="nofollow noopener">View in Chrome Web Store</a>
+    </div>
+
+    <div class="ext">
+      <h3>Tiktok Repost Remover</h3>
+      <div class="meta">Offers in-app purchases</div>
+      <p>Removes reposted videos and can filter them by keyword, so you can delete only the reposts that match. Exports logs as CSV, XLSX or JSON.</p>
+      <a class="btn ghost" data-track="ext_tiktok_repost_remover" href="https://chromewebstore.google.com/detail/tiktok-repost-remover/oaefdahiafgainlekpjlimdgmbmlhidf" rel="nofollow noopener">View in Chrome Web Store</a>
+    </div>
+
+    <div class="ext">
+      <h3>TokSweep – TikTok Repost Remover &amp; Bulk Cleaner</h3>
+      <div class="meta">Side panel with daily limit and random delays</div>
+      <p>Scans your full repost list and lets you uncheck the ones you want to keep. Removes the rest with random pauses and a daily limit, with pause and resume.</p>
+      <a class="btn ghost" data-track="ext_toksweep" href="https://chromewebstore.google.com/detail/dapmhdhgdkcganolfbfondonbbaakgdo" rel="nofollow noopener">View in Chrome Web Store</a>
     </div>
   </section>
 
   <section id="which-one">
-    <div class="wrap narrow">
-      <span class="kicker">Compare</span>
-      <h2>App or extension: which repost remover should you use?</h2>
-      <p class="lead">Both do the same job. Pick the one that matches where you use TikTok.</p>
-      <table class="compare">
-        <thead><tr><th></th><th>Mobile app</th><th>Chrome extension</th></tr></thead>
-        <tbody>
-          <tr><td>Where it runs</td><td>Your iPhone or Android phone</td><td>Chrome or another Chromium browser on a computer</td></tr>
-          <tr><td>Sign-in</td><td>TikTok session inside the app</td><td>Your tiktok.com session in the browser</td></tr>
-          <tr><td>Best for</td><td>Most people, since TikTok is used on the phone</td><td>People who already use TikTok on desktop</td></tr>
-          <tr><td>Needs a computer</td><td>No</td><td>Yes</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h2>App or extension: which repost remover should you use?</h2>
+    <table>
+      <thead><tr><th></th><th>Mobile app</th><th>Chrome extension</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Where it runs</strong></td><td>Your iPhone or Android phone</td><td>Chrome (or another Chromium browser) on a computer</td></tr>
+        <tr><td><strong>Sign-in</strong></td><td>TikTok session inside the app</td><td>Your tiktok.com session in the browser</td></tr>
+        <tr><td><strong>Best for</strong></td><td>Most people, since TikTok is used on the phone</td><td>People who already use TikTok on desktop</td></tr>
+        <tr><td><strong>Needs a computer</strong></td><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
   </section>
 
-  <section id="safety" class="alt">
-    <div class="wrap">
-      <div class="narrow">
-        <span class="kicker">Before you start</span>
-        <h2>How to remove TikTok reposts safely</h2>
-        <p class="lead">A few checks keep your account safe, whichever tool you choose.</p>
-      </div>
-      <div class="safety">
-        <div class="safe"><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><h3>Never share your password</h3><p>Good repost removers use the session you're already signed into.</p></div>
-        <div class="safe"><div class="ic"><svg class="i"><use href="#i-gauge"/></svg></div><h3>Go slow</h3><p>TikTok applies its own limits. Tools that pause between deletions are less likely to get refused.</p></div>
-        <div class="safe"><div class="ic"><svg class="i"><use href="#i-flask"/></svg></div><h3>Test a small batch</h3><p>Check the tool works as expected before removing everything.</p></div>
-        <div class="safe"><div class="ic"><svg class="i"><use href="#i-eye"/></svg></div><h3>Read permissions</h3><p>Look at an extension's permissions and recent reviews before installing.</p></div>
-        <div class="safe"><div class="ic"><svg class="i"><use href="#i-save"/></svg></div><h3>Keep a backup</h3><p>Removed reposts can't be restored in bulk. Save or export a list first.</p></div>
-      </div>
-    </div>
+  <section id="safety">
+    <h2>How to remove TikTok reposts safely</h2>
+    <ul>
+      <li><strong>Never type your TikTok password into a third-party tool.</strong> Good repost removers use the session you are already signed into.</li>
+      <li><strong>Go slow.</strong> TikTok applies its own limits. Tools that pause between deletions and stop when TikTok refuses are less likely to get your account restricted.</li>
+      <li><strong>Start with a small batch</strong> to check the tool works as expected before removing everything.</li>
+      <li><strong>Read the permissions and recent reviews</strong> of any extension before installing it.</li>
+      <li><strong>Removing a repost can't be undone in bulk.</strong> If you might want a list of what you removed, use a tool that saves a backup or export.</li>
+    </ul>
   </section>
 
   <section id="faq">
-    <div class="wrap narrow">
-      <span class="kicker">FAQ</span>
-      <h2>TikTok repost remover FAQ</h2>
-      <details open>
-        <summary>Does TikTok have a button to remove all reposts?</summary>
-        <p>No. TikTok only lets you remove reposts one at a time from the video's Share menu. To clear many reposts at once you need a repost remover app or browser extension.</p>
-      </details>
-      <details>
-        <summary>Does removing a repost delete the original video?</summary>
-        <p>No. Removing a repost only takes the video off your Reposts tab. The original video stays on the creator's profile.</p>
-      </details>
-      <details>
-        <summary>Is it safe to use a TikTok repost remover?</summary>
-        <p>Use tools that never ask for your TikTok password, work in the session you are already signed into, and remove reposts at a slow pace. TikTok applies its own limits, so very fast bulk removal can be refused.</p>
-      </details>
-      <details>
-        <summary>How many reposts can I remove per day?</summary>
-        <p>TikTok applies its own daily limits, which no tool can lift. Most repost removers also set their own daily caps and pause between deletions. UnReposter, for example, allows 100 removals per day for free and up to 1,000 with Premium.</p>
-      </details>
-      <details>
-        <summary>Why can't I see the Reposts tab on my profile?</summary>
-        <p>Update the TikTok app first, because menus vary by version and region. The tab can also be missing if you have no reposts or are signed into a different account.</p>
-      </details>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cta">
-        <h2>Clear your TikTok reposts in a few taps</h2>
-        <p>Load every repost, select all and remove them at a safe pace. Free to start.</p>
-        <div class="store">
-          <a data-track="app_store" href="https://apps.apple.com/us/app/unreposter-remove-reposts-all/id6770900473" rel="noopener">
-            <svg class="i"><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a>
-          <a data-track="google_play" href="https://play.google.com/store/apps/details?id=com.stockimg.unreposter&amp;referrer=utm_source%3Drepost-remover-tiktok%26utm_medium%3Dreferral" rel="noopener">
-            <svg class="i"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a>
-        </div>
-      </div>
-    </div>
+    <h2>TikTok repost remover FAQ</h2>
+    <details open>
+      <summary>Does TikTok have a button to remove all reposts?</summary>
+      <p>No. TikTok only lets you remove reposts one at a time from the video's Share menu. To clear many reposts at once you need a repost remover app or browser extension.</p>
+    </details>
+    <details>
+      <summary>Does removing a repost delete the original video?</summary>
+      <p>No. Removing a repost only takes the video off your Reposts tab. The original video stays on the creator's profile.</p>
+    </details>
+    <details>
+      <summary>Is it safe to use a TikTok repost remover?</summary>
+      <p>Use tools that never ask for your TikTok password, work in the session you are already signed into, and remove reposts at a slow pace. TikTok applies its own limits, so very fast bulk removal can be refused.</p>
+    </details>
+    <details>
+      <summary>How many reposts can I remove per day?</summary>
+      <p>TikTok applies its own daily limits, which no tool can lift. Most repost removers also set their own daily caps and pause between deletions. UnReposter, for example, allows 100 removals per day for free and up to 1,000 with Premium.</p>
+    </details>
+    <details>
+      <summary>Why can't I see the Reposts tab on my profile?</summary>
+      <p>Update the TikTok app first, because menus vary by version and region. The tab can also be missing if you have no reposts or are signed into a different account.</p>
+    </details>
   </section>
 
 </main>
@@ -558,7 +309,7 @@
 <footer>
   <div class="wrap">
     <p><strong>About this page:</strong> This guide is made by the team behind UnReposter (Stockimg AI). We list other repost removers too, so you can compare. Extension details come from public Chrome Web Store listings and developer sites.</p>
-    <p>Not affiliated with, endorsed by, or connected to TikTok or ByteDance Ltd. TikTok is a trademark of ByteDance. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+    <p>Not affiliated with, endorsed by, or connected to TikTok or ByteDance Ltd. TikTok is a trademark of ByteDance.</p>
     <p>Last updated: December 3, 2026.</p>
   </div>
 </footer>
