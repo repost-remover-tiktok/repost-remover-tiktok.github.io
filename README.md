@@ -8,7 +8,7 @@ A guide to removing TikTok reposts: how to remove them one by one in the TikTok 
 
 TikTok has no "remove all reposts" button. To remove one repost, open it from the **Reposts** tab on your profile, tap **Share**, then **Remove repost**. To remove many at once, use a repost remover:
 
-- **Mobile app (iPhone and Android):** [UnReposter](https://unreposter.com/?utm_source=github&utm_medium=referral&utm_campaign=repost-remover-tiktok): [App Store](https://apps.apple.com/us/app/unreposter-remove-reposts-all/id6770900473) · [Google Play](https://play.google.com/store/apps/details?id=com.stockimg.unreposter)
+- **Mobile app (iPhone and Android):** [UnReposter](https://unreposter.com/): [App Store](https://apps.apple.com/us/app/unreposter-remove-reposts-all/id6770900473) · [Google Play](https://play.google.com/store/apps/details?id=com.stockimg.unreposter)
 - **Chrome extensions:** UnReposter, WipeTok, DeleteTik, Tiktok Repost Remover, TokSweep. See the [guide](https://repost-remover-tiktok.github.io/#chrome-extensions) for details and links.
 
 ## About
